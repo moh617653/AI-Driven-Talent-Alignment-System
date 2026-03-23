@@ -1,0 +1,667 @@
+/* ═══════════════════════════════════════════════════════
+   TALENT INTELLIGENCE PLATFORM — LUXURY ENTERPRISE THEME
+   ═══════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+/* ═══════ DESIGN TOKENS ═══════ */
+:root {
+    --navy-900:    #06101F;
+    --navy-800:    #0A1929;
+    --navy-700:    #0F2136;
+    --navy-600:    #183352;
+    --navy-500:    #1E3F6A;
+    --charcoal:    #1A1F2E;
+    --slate-700:   #2D3748;
+    --slate-500:   #5A6A7E;
+    --slate-400:   #8896A8;
+    --slate-300:   #C1CAD6;
+    --slate-200:   #DCE3EB;
+    --platinum:    #F0F2F8;
+    --white:       #FFFFFF;
+
+    --gold-600:    #A67C00;
+    --gold-500:    #C9A227;
+    --gold-400:    #DFBD4C;
+    --gold-300:    #F0D77B;
+    --gold-200:    #FFF1C2;
+    --gold-glow:   rgba(201, 162, 39, 0.18);
+    --gold-shimmer: linear-gradient(120deg, #C9A227, #F0D77B, #C9A227);
+
+    --success:     #10B981;
+    --warning:     #F59E0B;
+    --danger:      #EF4444;
+
+    --glass-bg:    rgba(255, 255, 255, 0.65);
+    --glass-border: rgba(255, 255, 255, 0.35);
+    --glass-blur:  12px;
+
+    --shadow-sm:   0 2px 8px rgba(6, 16, 31, 0.04);
+    --shadow-md:   0 4px 20px rgba(6, 16, 31, 0.07);
+    --shadow-lg:   0 8px 40px rgba(6, 16, 31, 0.10);
+    --shadow-xl:   0 20px 60px rgba(6, 16, 31, 0.14);
+    --shadow-gold: 0 4px 30px rgba(201, 162, 39, 0.15);
+
+    --radius-sm:   8px;
+    --radius-md:   12px;
+    --radius-lg:   16px;
+    --radius-xl:   24px;
+}
+
+/* ═══════ KEYFRAME ANIMATIONS ═══════ */
+@keyframes gradientShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes shimmer {
+    0%   { background-position: -200% center; }
+    100% { background-position: 200% center; }
+}
+
+@keyframes floatUp {
+    0%   { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 20px rgba(201, 162, 39, 0.0); }
+    50%      { box-shadow: 0 0 30px rgba(201, 162, 39, 0.20); }
+}
+
+@keyframes borderGlow {
+    0%, 100% { border-color: rgba(201, 162, 39, 0.15); }
+    50%      { border-color: rgba(201, 162, 39, 0.40); }
+}
+
+@keyframes fadeSlideIn {
+    0%   { opacity: 0; transform: translateY(16px) scale(0.98); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes subtleFloat {
+    0%, 100% { transform: translateY(0px); }
+    50%      { transform: translateY(-4px); }
+}
+
+@keyframes goldPulse {
+    0%, 100% { opacity: 0.5; }
+    50%      { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+    0%   { opacity: 0; transform: translateX(-20px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+/* ═══════ GLOBAL BODY ═══════ */
+.stApp {
+    background: linear-gradient(145deg, #E8ECF4 0%, #F0F2F8 25%, #E4E9F2 50%, #EDF0F7 75%, #E8ECF4 100%) !important;
+    background-size: 400% 400% !important;
+    animation: gradientShift 20s ease infinite !important;
+    font-family: 'DM Sans', sans-serif !important;
+}
+
+.stApp > header {
+    background: transparent !important;
+}
+
+.main .block-container {
+    padding-top: 1rem !important;
+    max-width: 1120px !important;
+}
+
+/* ═══════ PREMIUM HEADER ═══════ */
+.premium-header {
+    background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 40%, var(--navy-700) 80%, var(--navy-600) 100%);
+    border-radius: var(--radius-xl);
+    padding: 2.2rem 2.8rem 2rem 2.8rem;
+    margin-bottom: 0.5rem;
+    box-shadow: var(--shadow-xl), 0 0 80px rgba(6, 16, 31, 0.12);
+    position: relative;
+    overflow: hidden;
+    animation: fadeSlideIn 0.8s ease-out;
+}
+
+/* Animated gold line at bottom */
+.premium-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent 5%, var(--gold-500), var(--gold-400), var(--gold-300), var(--gold-400), var(--gold-500), transparent 95%);
+    background-size: 200% 100%;
+    animation: shimmer 4s linear infinite;
+}
+
+/* Ambient glow orbs */
+.premium-header::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -10%;
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(201, 162, 39, 0.06) 0%, transparent 65%);
+    pointer-events: none;
+    animation: subtleFloat 6s ease-in-out infinite;
+}
+
+.premium-header .header-eyebrow {
+    display: inline-block;
+    background: linear-gradient(135deg, rgba(201, 162, 39, 0.15), rgba(201, 162, 39, 0.08));
+    border: 1px solid rgba(201, 162, 39, 0.30);
+    color: var(--gold-300);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 5px;
+    margin-bottom: 14px;
+    animation: goldPulse 3s ease-in-out infinite;
+}
+
+/* Left glow orb */
+.header-glow-left {
+    position: absolute;
+    bottom: -30%;
+    left: -5%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(30, 63, 106, 0.3) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* ═══════ TYPOGRAPHY ═══════ */
+h1, .stMarkdown h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-weight: 800 !important;
+    color: var(--navy-900) !important;
+    -webkit-text-fill-color: var(--navy-900) !important;
+    font-size: 1.55rem !important;
+    letter-spacing: -0.03em !important;
+    line-height: 1.3 !important;
+}
+
+h2, .stMarkdown h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-weight: 700 !important;
+    color: var(--navy-800) !important;
+    font-size: 1.15rem !important;
+    letter-spacing: -0.02em !important;
+    margin-bottom: 0.15rem !important;
+}
+
+h3, .stMarkdown h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-weight: 600 !important;
+    color: var(--slate-700) !important;
+    font-size: 0.95rem !important;
+}
+
+p, .stMarkdown p, span, label {
+    color: var(--slate-500) !important;
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: 0.88rem !important;
+    line-height: 1.6 !important;
+}
+
+/* ═══════ GLASSMORPHISM CARDS ═══════ */
+div[data-testid="stVerticalBlock"] > div[data-testid="stVerticalBlockBorderWrapper"] {
+    background: var(--glass-bg) !important;
+    backdrop-filter: blur(var(--glass-blur)) !important;
+    -webkit-backdrop-filter: blur(var(--glass-blur)) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: var(--radius-lg) !important;
+    padding: 1.2rem !important;
+    box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+    animation: fadeSlideIn 0.6s ease-out both !important;
+}
+
+div[data-testid="stVerticalBlock"] > div[data-testid="stVerticalBlockBorderWrapper"]:hover {
+    border-color: var(--gold-400) !important;
+    box-shadow: var(--shadow-lg), var(--shadow-gold), inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+    transform: translateY(-4px) !important;
+    background: rgba(255, 255, 255, 0.78) !important;
+}
+
+/* ═══════ FILE UPLOADER ═══════ */
+div[data-testid="stFileUploader"] {
+    background: linear-gradient(180deg, rgba(255,255,255,0.7) 0%, rgba(240,242,248,0.6) 100%) !important;
+    backdrop-filter: blur(8px) !important;
+    border: 2px dashed var(--slate-300) !important;
+    border-radius: var(--radius-md) !important;
+    padding: 1.4rem !important;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+}
+
+div[data-testid="stFileUploader"]:hover {
+    border-color: var(--gold-400) !important;
+    border-style: dashed !important;
+    background: linear-gradient(180deg, rgba(255,249,230,0.7) 0%, rgba(255,241,194,0.3) 100%) !important;
+    box-shadow: 0 0 0 5px var(--gold-glow) !important;
+    transform: scale(1.01) !important;
+}
+
+div[data-testid="stFileUploader"] section {
+    background: transparent !important;
+    padding: 0 !important;
+}
+
+div[data-testid="stFileUploader"] button {
+    background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-700) 100%) !important;
+    color: var(--white) !important;
+    -webkit-text-fill-color: var(--white) !important;
+    border: none !important;
+    border-radius: var(--radius-sm) !important;
+    font-weight: 600 !important;
+    font-size: 0.8rem !important;
+    padding: 0.45rem 1.2rem !important;
+    transition: all 0.3s ease !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+
+div[data-testid="stFileUploader"] button:hover {
+    background: linear-gradient(135deg, var(--navy-800) 0%, var(--navy-600) 100%) !important;
+    box-shadow: var(--shadow-md) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* ═══════ TEXT AREA ═══════ */
+textarea, .stTextArea textarea {
+    background: rgba(255, 255, 255, 0.8) !important;
+    backdrop-filter: blur(6px) !important;
+    border: 1px solid var(--slate-300) !important;
+    border-radius: var(--radius-md) !important;
+    color: var(--navy-800) !important;
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: 0.88rem !important;
+    transition: all 0.3s ease !important;
+}
+
+textarea:focus, .stTextArea textarea:focus {
+    border-color: var(--gold-400) !important;
+    box-shadow: 0 0 0 4px var(--gold-glow), var(--shadow-md) !important;
+}
+
+/* ═══════ PRIMARY BUTTON ═══════ */
+.stButton > button {
+    background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-700) 50%, var(--navy-800) 100%) !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    border: 1px solid rgba(201, 162, 39, 0.0) !important;
+    border-radius: var(--radius-md) !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 15px !important;
+    padding: 0.85rem 2.2rem !important;
+    letter-spacing: 0.02em !important;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+    box-shadow: var(--shadow-lg) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.stButton > button::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    transition: left 0.6s ease;
+}
+
+.stButton > button:hover::before {
+    left: 100%;
+}
+
+.stButton > button p,
+.stButton > button span,
+.stButton > button div {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    font-weight: 700 !important;
+    font-size: 15px !important;
+}
+
+.stButton > button:hover {
+    background: linear-gradient(135deg, var(--navy-800) 0%, var(--navy-600) 100%) !important;
+    box-shadow: var(--shadow-xl), 0 0 40px rgba(201, 162, 39, 0.15) !important;
+    border: 1px solid var(--gold-400) !important;
+    transform: translateY(-3px) scale(1.01) !important;
+}
+
+.stButton > button:active {
+    transform: translateY(0px) scale(0.99) !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+
+/* ═══════ METRICS ═══════ */
+div[data-testid="stMetric"] {
+    background: var(--glass-bg) !important;
+    backdrop-filter: blur(var(--glass-blur)) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: var(--radius-lg) !important;
+    padding: 1.2rem !important;
+    box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255,255,255,0.4) !important;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+    position: relative;
+    overflow: hidden;
+    animation: fadeSlideIn 0.7s ease-out both !important;
+}
+
+div[data-testid="stMetric"]::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold-500), var(--gold-300), var(--gold-500));
+    background-size: 200% 100%;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    animation: shimmer 3s linear infinite;
+}
+
+div[data-testid="stMetric"]:hover {
+    border-color: var(--gold-400) !important;
+    box-shadow: var(--shadow-lg), var(--shadow-gold) !important;
+    transform: translateY(-4px) scale(1.02) !important;
+    background: rgba(255, 255, 255, 0.82) !important;
+}
+
+div[data-testid="stMetric"]:hover::after {
+    opacity: 1;
+}
+
+div[data-testid="stMetricValue"] {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-weight: 800 !important;
+    color: var(--navy-900) !important;
+    -webkit-text-fill-color: var(--navy-900) !important;
+    font-size: 1.6rem !important;
+}
+
+div[data-testid="stMetricLabel"] {
+    color: var(--slate-500) !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.10em !important;
+    font-size: 0.65rem !important;
+}
+
+/* ═══════ TABS ═══════ */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 3px !important;
+    background: rgba(255, 255, 255, 0.5) !important;
+    backdrop-filter: blur(8px) !important;
+    border-radius: var(--radius-md) !important;
+    padding: 5px !important;
+    border: 1px solid var(--glass-border) !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+
+.stTabs [data-baseweb="tab"] {
+    background: transparent !important;
+    border: none !important;
+    border-radius: var(--radius-sm) !important;
+    color: var(--slate-500) !important;
+    font-weight: 600 !important;
+    font-size: 0.84rem !important;
+    padding: 0.5rem 1.1rem !important;
+    transition: all 0.3s ease !important;
+}
+
+.stTabs [data-baseweb="tab"]:hover {
+    color: var(--navy-800) !important;
+    background: rgba(255, 255, 255, 0.6) !important;
+    transform: translateY(-1px) !important;
+}
+
+.stTabs [aria-selected="true"] {
+    color: var(--navy-900) !important;
+    background: var(--white) !important;
+    box-shadow: var(--shadow-md) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* Tab highlight indicator */
+.stTabs [data-baseweb="tab-highlight"] {
+    background: var(--gold-400) !important;
+    height: 2px !important;
+    border-radius: 2px !important;
+}
+
+/* ═══════ DATAFRAME ═══════ */
+div[data-testid="stDataFrame"] {
+    border-radius: var(--radius-lg) !important;
+    overflow: hidden !important;
+    border: 1px solid var(--glass-border) !important;
+    box-shadow: var(--shadow-md) !important;
+    animation: fadeSlideIn 0.6s ease-out both !important;
+}
+
+/* ═══════ EXPANDER ═══════ */
+.streamlit-expanderHeader {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-weight: 600 !important;
+    font-size: 0.92rem !important;
+    color: var(--navy-800) !important;
+    border-radius: var(--radius-md) !important;
+    transition: all 0.3s ease !important;
+}
+
+details {
+    border: 1px solid var(--glass-border) !important;
+    border-radius: var(--radius-md) !important;
+    background: var(--glass-bg) !important;
+    backdrop-filter: blur(8px) !important;
+    transition: all 0.3s ease !important;
+    overflow: hidden;
+}
+
+details:hover {
+    border-color: var(--gold-400) !important;
+    box-shadow: var(--shadow-md), var(--shadow-gold) !important;
+}
+
+details[open] {
+    border-color: var(--gold-400) !important;
+    box-shadow: var(--shadow-lg) !important;
+}
+
+/* ═══════ DIVIDER ═══════ */
+hr {
+    border: none !important;
+    height: 1px !important;
+    background: linear-gradient(90deg, transparent 2%, var(--slate-200) 20%, var(--gold-300) 50%, var(--slate-200) 80%, transparent 98%) !important;
+    margin: 1.8rem 0 !important;
+    opacity: 0.7;
+}
+
+/* ═══════ PROGRESS BAR ═══════ */
+div[data-testid="stProgress"] > div > div {
+    background: linear-gradient(90deg, var(--navy-800), var(--gold-500), var(--gold-300)) !important;
+    background-size: 200% 100% !important;
+    animation: shimmer 2s linear infinite !important;
+    border-radius: var(--radius-sm) !important;
+}
+
+/* ═══════ ALERTS ═══════ */
+div[data-testid="stAlert"] {
+    border-radius: var(--radius-md) !important;
+    backdrop-filter: blur(6px) !important;
+    animation: fadeSlideIn 0.5s ease-out both !important;
+}
+
+/* ═══════ SECTION HEADING ═══════ */
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+    animation: slideInLeft 0.6s ease-out both;
+}
+
+.section-heading .icon-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+.section-heading .icon-box.cv {
+    background: linear-gradient(135deg, rgba(201, 162, 39, 0.12), rgba(201, 162, 39, 0.05));
+    border: 1px solid rgba(201, 162, 39, 0.20);
+    box-shadow: 0 2px 12px rgba(201, 162, 39, 0.08);
+}
+
+.section-heading .icon-box.jd {
+    background: linear-gradient(135deg, rgba(15, 33, 54, 0.10), rgba(15, 33, 54, 0.04));
+    border: 1px solid rgba(15, 33, 54, 0.12);
+    box-shadow: 0 2px 12px rgba(15, 33, 54, 0.06);
+}
+
+.section-heading .icon-box:hover {
+    transform: scale(1.1) rotate(3deg);
+    box-shadow: 0 4px 16px rgba(201, 162, 39, 0.15);
+}
+
+.section-heading h2 {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* ═══════ FILE BADGE ═══════ */
+.file-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, rgba(201, 162, 39, 0.10), rgba(201, 162, 39, 0.04));
+    border: 1px solid rgba(201, 162, 39, 0.22);
+    border-radius: var(--radius-sm);
+    padding: 7px 16px;
+    margin-top: 10px;
+    animation: fadeSlideIn 0.5s ease-out both;
+    animation-delay: 0.2s;
+}
+
+.file-badge .count {
+    color: var(--gold-500);
+    font-weight: 800;
+    font-size: 1rem;
+}
+
+.file-badge .label {
+    color: var(--slate-500);
+    font-size: 0.82rem;
+}
+
+/* ═══════ RESULTS HEADING ═══════ */
+.results-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    animation: slideInLeft 0.5s ease-out both;
+}
+
+.results-heading .gold-bar {
+    width: 4px;
+    height: 28px;
+    background: linear-gradient(180deg, var(--gold-500), var(--gold-300));
+    border-radius: 3px;
+    flex-shrink: 0;
+    box-shadow: 0 0 12px rgba(201, 162, 39, 0.25);
+    animation: goldPulse 2s ease-in-out infinite;
+}
+
+/* ═══════ FOOTER ═══════ */
+.premium-footer {
+    text-align: center;
+    padding: 2rem 0 0.5rem 0;
+    margin-top: 2.5rem;
+    border-top: 1px solid transparent;
+    background-image: linear-gradient(var(--platinum), var(--platinum)),
+                      linear-gradient(90deg, transparent 10%, var(--gold-300) 50%, transparent 90%);
+    background-origin: padding-box, border-box;
+    background-clip: padding-box, border-box;
+}
+
+.premium-footer p {
+    font-size: 0.78rem !important;
+    color: var(--slate-400) !important;
+    letter-spacing: 0.03em;
+}
+
+.premium-footer .gold-dot {
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    background: var(--gold-400);
+    border-radius: 50%;
+    margin: 0 12px;
+    vertical-align: middle;
+    box-shadow: 0 0 6px rgba(201, 162, 39, 0.35);
+}
+
+/* ═══════ SCROLLBAR ═══════ */
+::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--slate-300);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gold-400);
+}
+
+/* ═══════ COLUMNS ═══════ */
+div[data-testid="stHorizontalBlock"] {
+    gap: 1.3rem !important;
+}
+
+/* ═══════ STAGGERED ANIMATIONS ═══════ */
+div[data-testid="stHorizontalBlock"] > div:nth-child(1) > div {
+    animation-delay: 0.1s !important;
+}
+div[data-testid="stHorizontalBlock"] > div:nth-child(2) > div {
+    animation-delay: 0.2s !important;
+}
+div[data-testid="stHorizontalBlock"] > div:nth-child(3) > div {
+    animation-delay: 0.3s !important;
+}
+div[data-testid="stHorizontalBlock"] > div:nth-child(4) > div {
+    animation-delay: 0.4s !important;
+}
+
+/* ═══════ SIDEBAR ═══════ */
+section[data-testid="stSidebar"] {
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(16px) !important;
+    border-right: 1px solid var(--glass-border) !important;
+}
+
+/* ═══════ TOOLTIP / HOVER GLOW ON CHARTS ═══════ */
+.js-plotly-plot .plotly .modebar {
+    opacity: 0.4 !important;
+    transition: opacity 0.3s ease !important;
+}
+
+.js-plotly-plot .plotly:hover .modebar {
+    opacity: 1 !important;
+}
